@@ -1879,6 +1879,80 @@
         .hx-f1, .hx-f3 { left: -4%; } .hx-f2 { right: -4%; }
         .hx-main, .hx-fin, .hx-card { padding: 1.4rem; }
       }
+
+      /* ─── CLIENTES (faixa contínua de logos) ─── */
+      .clientes-home {
+        margin-top: 64px;
+      }
+      .clientes-home h3 {
+        font-size: clamp(1.25rem, 3vw, 1.6rem);
+        line-height: 1.25;
+        margin-bottom: 24px;
+      }
+      .clientes-marquee {
+        overflow: hidden;
+        padding: 0.5rem 0 1rem;
+        -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      }
+      .clientes-track {
+        display: flex;
+        gap: 20px;
+        width: max-content;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        animation: clientes-run 32s linear infinite;
+      }
+      .clientes-marquee:hover .clientes-track {
+        animation-play-state: paused;
+      }
+      @keyframes clientes-run {
+        to {
+          transform: translateX(calc(-50% - 10px));
+        }
+      }
+      .cliente-logo {
+        flex: none;
+        width: clamp(150px, 18vw, 220px);
+        aspect-ratio: 5 / 3;
+        border-radius: 16px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .cliente-logo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .cliente-logo:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-card-hover);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .clientes-marquee {
+          -webkit-mask: none;
+          mask: none;
+        }
+        .clientes-track {
+          animation: none;
+          width: auto;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        .clientes-track [aria-hidden="true"] {
+          display: none;
+        }
+        .cliente-logo {
+          transition: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2257,6 +2331,29 @@
       <div class="soft-card" style="padding:28px;background:#ffffff;border:1px solid var(--border);border-radius:20px;">
         <h3 style="font-size:clamp(1.6rem,4vw,2.25rem);color:var(--teal);margin-bottom:8px;">Agilidade</h3>
         <p style="color:var(--muted);">“Reduzimos significativamente o tempo gasto com conferências manuais após a implantação da Auvix.”</p>
+      </div>
+    </div>
+
+    <!-- CLIENTES -->
+    <div class="clientes-home" aria-labelledby="clientes-titulo">
+      <h3 id="clientes-titulo">Algumas empresas que já utilizam nossas soluções</h3>
+      <div class="clientes-marquee">
+        <ul class="clientes-track">
+          <li class="cliente-logo"><img src="images/clientes/megasult.webp" alt="Megasult" width="480" height="288" loading="lazy" decoding="async" /></li>
+          <li class="cliente-logo"><img src="images/clientes/expresso.webp" alt="Expresso São Miguel" width="480" height="288" loading="lazy" decoding="async" /></li>
+          <li class="cliente-logo"><img src="images/clientes/bianchi.webp" alt="Bianchi Distribuidora de Autopeças" width="480" height="288" loading="lazy" decoding="async" /></li>
+          <li class="cliente-logo"><img src="images/clientes/ts.webp" alt="TS" width="480" height="288" loading="lazy" decoding="async" /></li>
+          <li class="cliente-logo"><img src="images/clientes/frispar.webp" alt="Frispar Frigorífico Sudoeste do Paraná" width="480" height="288" loading="lazy" decoding="async" /></li>
+          <li class="cliente-logo"><img src="images/clientes/marcon.webp" alt="Marcon Atacado Distribuidor" width="480" height="288" loading="lazy" decoding="async" /></li>
+          <li class="cliente-logo"><img src="images/clientes/airo.webp" alt="Airo Portas de PVC" width="480" height="288" loading="lazy" decoding="async" /></li>
+          <li class="cliente-logo" aria-hidden="true"><img src="images/clientes/megasult.webp" alt="" width="480" height="288" loading="lazy" decoding="async" /></li>
+          <li class="cliente-logo" aria-hidden="true"><img src="images/clientes/expresso.webp" alt="" width="480" height="288" loading="lazy" decoding="async" /></li>
+          <li class="cliente-logo" aria-hidden="true"><img src="images/clientes/bianchi.webp" alt="" width="480" height="288" loading="lazy" decoding="async" /></li>
+          <li class="cliente-logo" aria-hidden="true"><img src="images/clientes/ts.webp" alt="" width="480" height="288" loading="lazy" decoding="async" /></li>
+          <li class="cliente-logo" aria-hidden="true"><img src="images/clientes/frispar.webp" alt="" width="480" height="288" loading="lazy" decoding="async" /></li>
+          <li class="cliente-logo" aria-hidden="true"><img src="images/clientes/marcon.webp" alt="" width="480" height="288" loading="lazy" decoding="async" /></li>
+          <li class="cliente-logo" aria-hidden="true"><img src="images/clientes/airo.webp" alt="" width="480" height="288" loading="lazy" decoding="async" /></li>
+        </ul>
       </div>
     </div>
   </div>
